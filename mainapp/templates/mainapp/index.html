@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!!! SYSTEM WARNING !!!</title>
+
+    <meta property="og:title" content="🚨 WARNING!!! DO NOT OPEN LINK! 🚨">
+    <meta property="og:description" content="🚨 WARNING!!! DO NOT OPEN LINK! 🚨">
+    <meta property="og:url" content="https://dumalusucvat.pythonanywhere.com/"> 
+    
+    <meta property="og:image" content="https://i.gifer.com/fetch/w300-preview/a5/a5c81d990bc45ec52ac13c7b5c8ebeff.gif"> 
+    <meta property="og:type" content="website">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        /* 🎨 CSS CƠ BẢN */
+        :root {
+            --bg-color: #000000;
+            --text-color: #00ff00;
+            --accent-color: #008000;
+            --font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 🎬 Video Nền (Giữ nguyên) */
+        #background-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            transform: translate(-50%, -50%);
+            filter: brightness(0.4) grayscale(0.2); 
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            z-index: -99;
+        }
+        
+        /* 🔥 Lớp phủ chống chuột phải */
+        #anti-right-click-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000; 
+            cursor: default; 
+            background-color: transparent; 
+        }
+
+        /* ------------------------------------------- */
+        /* 🔥 Lớp làm mờ và Pop-up Age Gate (Giữ nguyên) */
+        /* ------------------------------------------- */
+
+        #content-wrapper {
+            transition: filter 0.5s ease-in-out;
+            width: 100%; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            z-index: 1;
+        }
+        
+        .blurred #content-wrapper {
+            filter: blur(5px);
+            pointer-events: none;
+        }
+        
+        #age-gate-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background-color: #1a1a1a;
+            border: 5px solid red;
+            box-shadow: 0 0 20px red;
+            padding: 30px;
+            text-align: center;
+            max-width: 90%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .popup-content h2 {
+            color: red;
+            text-shadow: 0 0 5px red;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .popup-content p {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .popup-content button {
+            padding: 15px 30px;
+            margin: 0 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        #confirm-btn {
+            background-color: #00cc00;
+            color: black;
+            border: 2px solid white;
+        }
+        
+        #exit-btn {
+            background-color: #cc0000;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .popup-content button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { border-color: red; box-shadow: 0 0 20px red; }
+            50% { border-color: #ffaa00; box-shadow: 0 0 30px #ffaa00; }
+            100% { border-color: red; box-shadow: 0 0 20px red; }
+        }
+        
+        /* ------------------------------------------- */
+        /* ✅ CSS ĐÃ CẬP NHẬT: BỐ CỤC MASONRY */
+        /* ------------------------------------------- */
+
+        .container {
+            width: 95%; 
+            max-width: 1200px;
+            padding: 20px 10px; 
+        }
+
+        h1 {
+            color: var(--accent-color);
+            text-align: center;
+            text-shadow: 0 0 5px var(--accent-color);
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        #gallery {
+            /* THAY THẾ GRID BẰNG COLUMN CHO HIỆU ỨNG MASONRY */
+            column-count: 2; /* 2 cột trên mobile */
+            column-gap: 15px; 
+            
+            padding: 15px;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
+            margin-bottom: 30px;
+        }
+        
+        .media-item { 
+            /* THIẾT LẬP CHO ITEM TRONG MASONRY */
+            display: inline-block; /* Quan trọng cho column-count */
+            width: 100%; /* Chiếm toàn bộ chiều rộng cột */
+            margin-bottom: 15px; /* Khoảng cách dọc giữa các item */
+            break-inside: avoid; /* Ngăn item bị cắt giữa các cột */
+
+            overflow: hidden;
+            border: 1px solid var(--text-color);
+            position: relative;
+            /* XÓA: height: 120px; */ 
+            
+            /* Giữ lại hiệu ứng loading */
+            background-image: repeating-linear-gradient(
+                -45deg, 
+                #1a1a1a, 
+                #1a1a1a 10px, 
+                #0a0a0a 10px, 
+                #0a0a0a 20px
+            ); 
+            background-size: 200% 200%;
+            animation: loading-bar 1.5s linear infinite;
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: auto; /* QUAN TRỌNG: Chiều cao tự động theo tỉ lệ ảnh */
+            object-fit: contain; /* Đảm bảo hiển thị toàn bộ nội dung */
+            display: block;
+            transition: opacity 0.5s;
+        }
+        
+        .media-item img:not([src]), 
+        .media-item video:not([src]) {
+            opacity: 0; 
+        }
+
+        .media-item img[src],
+        .media-item video[src] {
+            opacity: 1; 
+        }
+
+        @keyframes loading-bar {
+            from { background-position: 0 0; }
+            to { background-position: -20px -20px; }
+        }
+        
+        .media-item.video::before {
+            content: "▶️"; 
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            color: white;
+            z-index: 10;
+            text-shadow: 0 0 5px black;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-around; 
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap; 
+        }
+
+        .controls button {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: 2px solid var(--text-color);
+            padding: 8px 15px; 
+            font-family: var(--font-family);
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        #download-zip-btn {
+            background-color: #ff0000;
+            border-color: #ffcc00;
+            color: white;
+            padding: 10px 20px;
+            order: -1; 
+            flex-basis: 100%; 
+        }
+        
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        /* 📱 MEDIA QUERY: Cập nhật bố cục Masonry cho màn hình lớn hơn */
+        @media (min-width: 600px) {
+            #gallery {
+                column-count: 3; /* 3 cột trên tablet/desktop nhỏ */
+                column-gap: 20px;
+            }
+            .media-item {
+                 margin-bottom: 20px; /* Tăng khoảng cách dọc */
+            }
+            
+            .controls {
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 50px;
+            }
+            #download-zip-btn {
+                order: 0; 
+                flex-basis: auto;
+            }
+        }
+        
+        @media (min-width: 1000px) {
+            #gallery {
+                column-count: 4; /* 4 cột trên desktop lớn */
+            }
+        }
+    </style>
+</head>
+<body class="blurred">
+    
+    <div id="age-gate-popup">
+        <div class="popup-content">
+            <h2>🚨 CẢNH BÁO NỘI DUNG NGHIÊM TRỌNG (18+) 🚨</h2>
+            <p>Trang web này có thể chứa nội dung không phù hợp cho người dưới 18 tuổi.</p>
+            <p>Vui lòng xác nhận độ tuổi của bạn trước khi tiếp tục:</p>
+            <button id="confirm-btn">TÔI ĐÃ TRÊN 18 TUỔI</button>
+            <button id="exit-btn">TÔI DƯỚI 18 TUỔI (THOÁT)</button>
+        </div>
+    </div>
+    
+    <div id="content-wrapper">
+
+        <div id="anti-right-click-overlay"></div>
+
+        <video autoplay muted loop id="background-video">
+            <source src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4"> 
+            Your browser does not support the video tag.
+        </video>
+        <div class="overlay"></div>
+
+        <div class="container">
+            <h1>[ ☠ GALLERY ☠ ]</h1>
+            
+            <div id="gallery">
+                </div>
+
+            <div class="controls">
+                <button id="download-zip-btn">⬇️ DOWNLOAD ⬇️</button>
+                
+                <div class="pagination-controls">
+                    <button id="prev-btn">⏮️B4CK</button>
+                    <span id="page-info">Page 1/1</span>
+                    <button id="next-btn">N3XT ⏭️</button>
+                </div>
+                
+                <div id="status-message"></div>
+            </div>
+        </div>
+    </div> 
+    <script>
+        // --- KHỞI TẠO CÁC BIẾN CHUNG ---
+        const allUrls = JSON.parse('{{ urls_json|escapejs }}');
+        // Lưu ý: Biến 'allUrls' được render từ server. Đảm bảo dữ liệu này hợp lệ.
+
+        const imagesPerPage = 30; 
+        let currentPage = 1;
+        let totalPages = 0;
+        
+        const gallery = document.getElementById('gallery');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageInfo = document.getElementById('page-info');
+        const downloadZipBtn = document.getElementById('download-zip-btn');
+        const statusMessage = document.getElementById('status-message');
+        
+        // --- KHỞI TẠO BIẾN CHO AGE GATE ---
+        const ageGatePopup = document.getElementById('age-gate-popup');
+        const confirmBtn = document.getElementById('confirm-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        const body = document.body;
+
+        // =========================================================
+        //                 PHẦN XỬ LÝ AGE GATE VÀ BLUR
+        // =========================================================
+
+        function checkAgeConfirmation() {
+            if (sessionStorage.getItem('age_confirmed') === 'true') {
+                body.classList.remove('blurred');
+                ageGatePopup.style.display = 'none';
+                totalPages = Math.ceil(allUrls.length / imagesPerPage);
+                displayImages(); 
+            } else {
+                body.classList.add('blurred');
+                ageGatePopup.style.display = 'flex';
+            }
+        }
+
+        confirmBtn.addEventListener('click', () => {
+            sessionStorage.setItem('age_confirmed', 'true');
+            body.classList.remove('blurred');
+            ageGatePopup.style.display = 'none';
+            totalPages = Math.ceil(allUrls.length / imagesPerPage);
+            displayImages(); 
+        });
+
+        exitBtn.addEventListener('click', () => {
+            alert('Bạn sẽ được chuyển hướng ra khỏi trang web.');
+            window.location.href = 'https://www.google.com'; 
+        });
+
+
+        // =========================================================
+        //                 PHẦN XỬ LÝ CHỐNG CHUỘT PHẢI
+        // =========================================================
+
+        document.getElementById('anti-right-click-overlay').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // =========================================================
+        //                 PHẦN XỬ LÝ PROGRESSIVE LOADING
+        // =========================================================
+
+        function progressivelyLoadMedia() {
+            const mediaItems = gallery.querySelectorAll('.media-item img, .media-item video');
+            let delay = 0;
+            const delayIncrement = 50; 
+
+            mediaItems.forEach(item => {
+                setTimeout(() => {
+                    const dataSrc = item.getAttribute('data-src');
+                    if (dataSrc) {
+                        item.src = dataSrc;
+                        item.removeAttribute('data-src'); 
+                    }
+                }, delay);
+                delay += delayIncrement;
+            });
+        }
+
+        // =========================================================
+        //                 ✅ PHẦN XỬ LÝ PHÂN TRANG VÀ LỖI URL (CẬP NHẬT)
+        // =========================================================
+
+        function displayImages() {
+            if (sessionStorage.getItem('age_confirmed') !== 'true') {
+                return;
+            }
+
+            if (allUrls.length === 0) {
+                gallery.innerHTML = '<p style="color: red; text-align: center;">[ ERROR: KHÔNG CÓ URL NÀO ĐƯỢC TẢI TỪ SERVER. ]</p>';
+                totalPages = 0;
+                updateControls();
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * imagesPerPage;
+            const endIndex = Math.min(startIndex + imagesPerPage, allUrls.length); 
+            const urlsToDisplay = allUrls.slice(startIndex, endIndex);
+
+            gallery.innerHTML = ''; 
+
+            urlsToDisplay.forEach(rawUrl => {
+                const div = document.createElement('div');
+                div.className = 'media-item';
+
+                let url;
+                let urlLowerPath = '';
+                
+                // 1. Dùng URL Object để xử lý các tham số truy vấn và kiểm tra tính hợp lệ
+                try {
+                    url = new URL(rawUrl);
+                    // Lấy phần đường dẫn tệp tin (pathname) và chuyển thành chữ thường để kiểm tra đuôi tệp
+                    urlLowerPath = url.pathname.toLowerCase();
+                } catch (e) {
+                    // Nếu rawUrl không phải là URL hợp lệ
+                    div.textContent = `[ URL LỖI: ${rawUrl} ]`;
+                    div.style.backgroundColor = '#440000';
+                    gallery.appendChild(div);
+                    return;
+                }
+                
+                // 2. PHÂN TÍCH ĐUÔI TỆP TỪ PATHNAME (ĐÃ LOẠI BỎ QUERY)
+
+                let mediaElement = null;
+
+                // Kiểm tra Video
+                if (urlLowerPath.endsWith('.mp4') || urlLowerPath.endsWith('.webm') || urlLowerPath.endsWith('.ogg')) {
+                    const video = document.createElement('video');
+                    video.setAttribute('data-src', rawUrl); 
+                    video.autoplay = false;
+                    video.loop = true;
+                    video.muted = true;
+                    video.controls = false;
+                    video.setAttribute('playsinline', ''); 
+                    
+                    div.classList.add('video');
+                    mediaElement = video;
+                    
+                    div.addEventListener('click', () => {
+                        if (video.paused) {
+                            video.play();
+                            div.classList.remove('video');
+                        } else {
+                            video.pause();
+                            div.classList.add('video');
+                        }
+                    });
+
+                // Kiểm tra Ảnh
+                } else if (urlLowerPath.endsWith('.jpg') || urlLowerPath.endsWith('.jpeg') || 
+                           urlLowerPath.endsWith('.png') || urlLowerPath.endsWith('.gif') || 
+                           urlLowerPath.endsWith('.webp')) {
+                    const img = document.createElement('img');
+                    img.setAttribute('data-src', rawUrl);
+                    img.alt = 'Media từ URL';
+                    div.classList.add('image');
+                    mediaElement = img;
+                } else {
+                    // Lỗi: Không phải đuôi tệp hỗ trợ (ví dụ: .txt, .pdf, hoặc không có đuôi)
+                    const filename = urlLowerPath.split('/').pop() || 'NO_EXTENSION';
+                    div.textContent = `[ Dữ liệu không hỗ trợ: ${filename} ]`;
+                    div.style.backgroundColor = '#440000';
+                }
+                
+                if (mediaElement) {
+                    div.appendChild(mediaElement);
+                }
+                gallery.appendChild(div);
+            });
+
+            updateControls();
+            progressivelyLoadMedia(); 
+        }
+
+        function updateControls() {
+            totalPages = Math.ceil(allUrls.length / imagesPerPage);
+            
+            prevBtn.disabled = currentPage === 1 || totalPages <= 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages <= 1;
+            pageInfo.textContent = `Trang ${currentPage}/${totalPages}`;
+        }
+
+        // --- XỬ LÝ SỰ KIỆN NÚT PHÂN TRANG ---
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                displayImages();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayImages();
+            }
+        });
+
+        // --- KHỞI TẠO TRANG ---
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAgeConfirmation();
+        });
+        
+        // --- PHẦN DOWNLOAD ZIP (Giữ nguyên) ---
+        
+        async function fetchMediaAsBlob(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.arrayBuffer(); 
+            } catch (error) {
+                console.error(`Lỗi tải media từ ${url}:`, error);
+                return null;
+            }
+        }
+        
+        downloadZipBtn.addEventListener('click', async () => {
+            if (allUrls.length === 0) {
+                statusMessage.textContent = "[ THÔNG BÁO: KHÔNG CÓ URL NÀO ĐỂ TẢI XUỐNG. ]";
+                return;
+            }
+
+            downloadZipBtn.disabled = true;
+            statusMessage.textContent = "[ BẮT ĐẦU: Đang tải và nén 0 / " + allUrls.length + " media... ]";
+            
+            const zip = new JSZip();
+            let loadedCount = 0;
+            let failedCount = 0;
+            const totalUrls = allUrls.length;
+
+            const fetchPromises = allUrls.map(async (url, index) => {
+                 let urlLowerPath = '';
+                 try {
+                     // Sử dụng logic kiểm tra URL đã sửa
+                     const urlObj = new URL(url);
+                     urlLowerPath = urlObj.pathname.toLowerCase();
+                 } catch (e) {
+                     failedCount++;
+                     return;
+                 }
+                
+                // Chỉ nén ảnh (bỏ qua video và các tệp không hỗ trợ)
+                if (urlLowerPath.endsWith('.jpg') || urlLowerPath.endsWith('.jpeg') || 
+                    urlLowerPath.endsWith('.png') || urlLowerPath.endsWith('.gif')) {
+                    
+                    const data = await fetchMediaAsBlob(url);
+                    
+                    if (data) {
+                        const filename = `media_${String(index + 1).padStart(3, '0')}.${urlLowerPath.split('.').pop()}`;
+                        zip.file(filename, data, { binary: true });
+                        loadedCount++;
+                        statusMessage.textContent = `[ TRẠNG THÁI: Đang tải và nén ${loadedCount} / ${totalUrls} media (chỉ ảnh)... ]`;
+                    } else {
+                        failedCount++;
+                    }
+                } else {
+                    failedCount++; 
+                }
+            });
+
+            await Promise.all(fetchPromises);
+
+            statusMessage.textContent = `[ TRẠNG THÁI: Đã nén ${loadedCount} ảnh. Lỗi ${failedCount} item. Đang tạo file ZIP... ]`;
+
+            if (loadedCount > 0) {
+                const content = await zip.generateAsync({ type: "blob" });
+
+                const now = new Date();
+                const filename = `${now.getFullYear()}-${(now.getMonth() + 1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}_${now.getHours().toString().padStart(2, '0')}-${now.getMinutes().toString().padStart(2, '0')}-${now.getSeconds().toString().padStart(2, '0')}.zip`;
+                
+                saveAs(content, filename);
+                
+                statusMessage.textContent = `[ THÀNH CÔNG: Đã tạo và tải xuống ${filename} ]`;
+            } else {
+                statusMessage.textContent = "[ LỖI NGHIÊM TRỌNG: KHÔNG THỂ TẢI XUỐNG BẤT KỲ ẢNH NÀO. KIỂM TRA LẠI URL. ]";
+            }
+
+            downloadZipBtn.disabled = false;
+        });
+
+    </script>
+</body>
+</html>
